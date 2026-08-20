@@ -1,0 +1,814 @@
+/* =====================================================================
+   COLOR PALETTE CHANGES — read this first
+   =====================================================================
+   The old palette mixed several unrelated colors ad hoc across the file
+   (a cyan primary, beige sections, random orange/blue/green rgba blobs,
+   a hardcoded "peru" underline, and dark-mode colors that didn't match
+   light mode). It also had a broken color: dark-mode inputs used
+   `color: #bb1c1c` (red text on a dark box — hard to read).
+
+   New direction: a "code editor" palette that actually fits a developer
+   portfolio — a confident blue (like a syntax highlighter keyword) as
+   the primary, and a warm amber (like a highlighted comment/CTA) as the
+   single accent, on a calm cool-gray surface instead of beige. Dark mode
+   reuses the same accent so the brand feels consistent, just remapped
+   onto a near-black "editor" background.
+
+   LIGHT MODE
+     --primary      #2F6FED   (was rgb(31,184,211) cyan)
+     --primary-dark #1B4FBF   (was rgb(28,35,36) near-black — now an actual
+                               darker shade of primary, used for hover/active)
+     --accent       #F4A100   (was "beige" — now a real, usable accent color
+                               instead of a background filler)
+     --accent-soft  #FFF1D6   (new — soft accent tint, replaces the random
+                               orange/blue/green rgba section backgrounds)
+     --surface      #F5F7FA   (new — page background, replaces plain beige)
+     --surface-alt  #EAF0F8   (new — alternate section background)
+     --text         #131A2B   (was rgb(0,0,0) pure black — softer, easier
+                               to read for long text)
+     --white        #FFFFFF   (unchanged)
+     --border       #D8DEE9   (new — consistent border color instead of
+                               ad hoc #DDD / black borders everywhere)
+
+   DARK MODE
+     --bg-dark        #0B1120  (was #121212)
+     --surface-dark   #131B2E  (was #181818 / #242424, now consistent)
+     --text-dark      #E6E8EB  (was #FFFFFF flat white, softened)
+     --primary-dark-m #5B8DEF  (lighter blue so it stays readable on dark bg)
+     --accent-dark    #F4A100  (kept identical to light mode's accent so the
+                               brand color stays recognizable in both themes)
+
+   FIX: dark-mode input text color #bb1c1c (red) -> var(--text-dark). It was
+   almost certainly a typo (#bb1c1c reads like a mistyped hex) and made the
+   contact form unreadable in dark mode.
+   ===================================================================== */
+
+/* ----theme & menu-toggle
+        in btn use transition
+        in btn hover use transform
+        make the layout responsive
+------ */
+/* ------hero------- */
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2F6FED;
+    --primary-dark: #1B4FBF;
+    --accent: #F4A100;
+    --accent-soft: #FFF1D6;
+    --surface: #F5F7FA;
+    --surface-alt: #EAF0F8;
+    --text: #131A2B;
+    --white: #FFFFFF;
+    --border: #D8DEE9;
+
+    /* FIX: added a real responsive container width so content doesn't
+       stretch edge-to-edge on large monitors (was previously unbounded) */
+    --container-width: 1100px;
+}
+
+/* FIX: root font-size scaling so rem-based sizes shrink gracefully on
+   small screens instead of relying only on component-level media queries */
+html {
+    font-size: 100%;
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 92%;
+    }
+}
+
+body {
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* FIX: added a sane default font-family — none was set before, so the
+       whole site was silently falling back to the browser's serif default */
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    background: var(--primary);
+    border-bottom: 2px solid var(--primary-dark);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* FIX: fixed 130px line-height on the whole navbar caused oversized
+       tap targets and layout jumps on small screens; replaced with
+       responsive padding instead */
+    padding: 16px 24px;
+    flex-wrap: wrap;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.navbar-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.navbar-links a,
+.btn {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.logo img {
+    width: 30px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* FIX: object-fit so a non-square headshot doesn't distort in the
+       round crop */
+    margin-left: 0;
+}
+
+.navbar-links li {
+    transition: all 0.3s ease;
+}
+
+.navbar-links li:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+}
+
+/* FIX: groups the two header buttons so they wrap/space together on
+   mobile instead of the menu-toggle floating alone (replaces relying on
+   the old lone .menu-toggle rules) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-section {
+    background: var(--surface-alt);
+    /* FIX: replaced fixed height:300px with min-height + padding so the
+       hero never clips its own text on small screens or with longer copy */
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 24px 50px;
+}
+
+@keyframes popup {
+    from {
+        transform: translateY(40px);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* FIX: original @keyframes popup only had a "from" state (no "to"), so the
+   animation had nowhere defined to animate toward and relied on the
+   element's own inline opacity — now it's a proper two-state animation */
+
+.hero-section h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    /* FIX: clamp() instead of a fixed 3rem so headline scales fluidly
+       instead of jumping only at the 768px breakpoint */
+    font-weight: 700;
+    margin: 20px 0;
+    color: var(--text);
+    animation: popup 0.6s ease 0s 1;
+}
+
+.hero-button {
+    animation: popup 0.6s ease 0.2s 1;
+    animation-fill-mode: backwards;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tagline {
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    animation: popup 0.6s ease 0.1s 1;
+    animation-fill-mode: backwards;
+}
+
+.btn {
+    display: inline-block;
+    /* FIX: needed since .btn items are now <a> tags, not <button>s */
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 8px 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    text-decoration: underline;
+}
+
+.primary-hero-btn {
+    background: var(--accent);
+    color: var(--text);
+}
+
+.primary-hero-btn:hover {
+    background: #d98e00;
+}
+
+.secondary-hero-btn {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.secondary-hero-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* -----About------ */
+
+.about-section {
+    background: var(--surface-alt);
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.about-section h2,
+.skills-section h2,
+.project-section h2,
+.contact-section h2 {
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.about-content {
+    text-align: start;
+    display: flex;
+    /* FIX: allow wrapping so image + text stack vertically on narrow
+       screens instead of squeezing side by side */
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.profile-figure img {
+    /* FIX: was an inline width="200px" (invalid px unit in an HTML
+       attribute) with no responsive limit; now fully CSS-driven and fluid */
+    width: 200px;
+    max-width: 60vw;
+    height: 200px;
+    max-height: 60vw;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.profile-figure figcaption {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.about-text {
+    max-width: 500px;
+}
+
+/* -----Skill------ */
+.skills-section {
+    background: var(--surface);
+    padding: 40px 24px;
+}
+
+.skills-grid {
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    text-align: center;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.skill-item {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: var(--white);
+    transition: all 0.3s;
+}
+
+.skill-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 4px 10px rgba(47, 111, 237, 0.25);
+    border-color: var(--primary);
+}
+
+/* ----Projects---- */
+.project-section {
+    background-color: var(--surface-alt);
+    padding: 40px 24px;
+}
+
+.project-grid {
+    padding: 40px 0px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.project-card {
+    transition: all 0.3s ease;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 450;
+    flex-direction: column;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--white);
+    /* FIX: constrained width instead of relying only on a fixed img
+       width; card now scales down to fit small screens */
+    flex: 1 1 300px;
+    max-width: 360px;
+}
+
+.project-card img {
+    /* FIX: replaced fixed width="350px" attribute with fluid CSS sizing */
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.project-card h3 {
+    text-align: center;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 4px 14px rgba(47, 111, 237, 0.3);
+}
+
+.project-tags,
+.project-tag {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tag {
+    background: var(--accent-soft);
+    color: #7a4c00;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.project-links .btn {
+    background: var(--surface-alt);
+    border-color: var(--border);
+}
+
+.project-links .btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* ----contact---- */
+.contact-section {
+    background-color: var(--surface);
+    padding: 40px 24px;
+}
+
+.contact-section p {
+    text-align: center;
+    margin: 24px auto;
+    font-size: 1.1rem;
+    font-weight: 530;
+}
+
+.contact-details {
+    margin: 10px auto 24px;
+    font-size: 1rem;
+}
+
+.contact-details a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    text-decoration: underline;
+}
+
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+}
+
+/* FIX: added visible error styling — showError() in JS adds these classes
+   but no CSS ever styled them before, so validation errors were invisible */
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #d64545;
+}
+
+.error-msg {
+    display: block;
+    color: #d64545;
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+#contact-form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#contact-form button[type="submit"]:hover {
+    background: var(--primary-dark);
+}
+
+#contact-form button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.site-footer {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 5%;
+}
+
+.site-footer nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.site-footer a {
+    color: var(--white);
+}
+
+.site-footer a:hover {
+    color: var(--accent);
+}
+
+/* ----exclusive changes------- */
+section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent);
+    /* FIX: was hardcoded "peru", now uses the accent token so it stays
+       consistent with the rest of the palette */
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+body,
+.site-header,
+.hero-section,
+.skill-item,
+.project-card,
+.contact-section,
+.site-footer,
+input,
+textarea,
+.btn,
+a {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    /* FIX: was `transition: all 0.3s ease` on this whole selector list,
+       which also transitions layout properties (width/height/transform)
+       and fights with the hover transforms defined elsewhere, causing
+       janky double-animations. Scoped to color/background/border only. */
+}
+
+/* =====================================================================
+   RESPONSIVE NAV / MENU TOGGLE
+   FIX: the original file had the mobile nav rules duplicated across TWO
+   separate `@media (max-width:768px)` blocks (one early "theme & menu
+   toggle" block, one later "ai_code" block), plus a dead `.nav-links`
+   selector that never matched the real `.navbar-links` class in the
+   HTML/JS. Consolidated into one block below, targeting the correct
+   class, so mobile menu styling is no longer fighting itself.
+   ===================================================================== */
+.menu-toggle,
+.theme-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.theme-toggle {
+    display: inline-block;
+    /* visible at all sizes, grouped with menu-toggle on mobile */
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary-dark);
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 0;
+        gap: 16px;
+    }
+
+    .navbar-links a {
+        color: var(--white);
+        font-size: 1rem;
+        padding: 10px 0;
+        display: block;
+    }
+
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .project-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-button {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+
+/* =====================================================================
+   DARK MODE
+   FIX: every rule below used to be written as
+     body[data-theme="dark"].site-header { ... }
+   which (because there's no space) asks for a <body> element that ALSO
+   has the class ".site-header" on it — that element never exists, so
+   almost none of these rules ever matched anything. They're rewritten
+   as proper descendant selectors:
+     body[data-theme="dark"] .site-header { ... }
+   ===================================================================== */
+body[data-theme="dark"] {
+    background-color: #0B1120;
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .site-header {
+    background: #131B2E;
+    border-bottom-color: #1c2740;
+}
+
+body[data-theme="dark"] .logo {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .navbar-links a {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .navbar-links a:hover {
+    color: #F4A100;
+}
+
+body[data-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, #111827, #1f2937);
+}
+
+body[data-theme="dark"] .hero-section h1,
+body[data-theme="dark"] .tagline {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .about-section {
+    background: #0B1120;
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .skills-section {
+    background: #131B2E;
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .skill-item {
+    background: #1B2438;
+    color: #E6E8EB;
+    border-color: #F4A100;
+}
+
+body[data-theme="dark"] .project-section {
+    background: #0B1120;
+}
+
+body[data-theme="dark"] .project-card {
+    background: #1B2438;
+    color: #E6E8EB;
+    border-color: #2a3752;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.06);
+}
+
+body[data-theme="dark"] .project-card h3,
+body[data-theme="dark"] .project-card p {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .tag {
+    background: #F4A100;
+    color: #1B1200;
+}
+
+body[data-theme="dark"] .contact-section {
+    background: #131B2E;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+    background: #1B2438;
+    /* FIX: was `color: #bb1c1c` (red-on-dark, unreadable). Now uses the
+       dark-mode text token like everything else. */
+    color: #E6E8EB;
+    border: 1px solid #384766;
+}
+
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder {
+    color: #9aa4b8;
+}
+
+body[data-theme="dark"] label {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .primary-hero-btn {
+    background: #F4A100;
+    color: #1B1200;
+}
+
+body[data-theme="dark"] .secondary-hero-btn {
+    border-color: #5B8DEF;
+    color: #5B8DEF;
+}
+
+body[data-theme="dark"] .secondary-hero-btn:hover {
+    background: #5B8DEF;
+    color: #0B1120;
+}
+
+body[data-theme="dark"] #contact-form button[type="submit"] {
+    background: #5B8DEF;
+    color: #0B1120;
+}
+
+body[data-theme="dark"] #contact-form button[type="submit"]:hover {
+    background: #7BA3F5;
+}
+
+body[data-theme="dark"] .site-footer {
+    background: #0B1120;
+    color: #cccccc;
+    border-top: 1px solid #1c2740;
+}
+
+body[data-theme="dark"] .site-footer a {
+    color: #E6E8EB;
+}
+
+body[data-theme="dark"] .site-footer a:hover {
+    color: #F4A100;
+}
+
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .menu-toggle {
+    color: #E6E8EB;
+}

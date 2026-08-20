@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2F6FED" />
+
+  <title>Kirankumar S Angadi | Portfolio</title>
+  <meta name="description" content="Information Science & Engineering student and aspiring software developer." />
+  <meta name="keywords" content="Kirankumar S Angadi, Information Science Engineering, web development, JavaScript, portfolio" />
+  <meta name="author" content="Kirankumar S Angadi" />
+
+  <meta property="og:title" content="Kirankumar S Angadi | Portfolio" />
+  <meta property="og:description" content="Check out my portfolio and projects!" />
+  <meta property="og:image" content="Profile .jpeg" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kirankumar S Angadi | Portfolio" />
+  <meta name="twitter:description" content="Check out my portfolio!" />
+  <link href="styles.css" rel="stylesheet" />
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+  
+      <div class="logo"><img src="Profile.jpeg" alt="Kirankumar S Angadi headshot" width="30" height="40" loading="lazy">Kirankumar S Angadi</div>
+      <ul class="navbar-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          🌙
+        </button>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" title="Navigator menu">
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero-section" id="hero">
+      <h1>Hi, I'm Kirankumar S Angadi 👋</h1>
+      <p class="tagline">I'm an Information Science & Engineering student and aspiring software developer</p>
+      
+      <div class="hero-button">
+        <a href="#projects" class="btn primary-hero-btn">View My Projects</a>
+        <a href="#contact" class="btn secondary-hero-btn">Contact Me</a>
+      </div>
+    </section>
+    <section id="about" class="about-section">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <figure class="profile-figure">
+          <img src="Profile.jpeg" alt="Kirankumar S Angadi, aspiring software developer" loading="lazy" />
+          <figcaption>Kirankumar S Angadi - aspiring software developer</figcaption>
+        </figure>
+        <div class="about-text">
+          <p>
+            I love building things on the web. Currently learning HTML, CSS,
+            JavaScript and React.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="skills-section">
+      <h2>My Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item" data-level="90">HTML</div>
+        <div class="skill-item" data-level="85">CSS</div>
+        <div class="skill-item" data-level="80">JavaScript</div>
+        <div class="skill-item" data-level="80">React</div>
+        <div class="skill-item" data-level="70">Python</div>
+        <div class="skill-item" data-level="60">C</div>
+      </div>
+    </section>
+    <section id="projects" class="project-section">
+      <h2>My Projects</h2>
+      <div class="project-grid">
+        <article class="project-card" data-category="web">
+          <h3>E-Commerce Website</h3>
+          <img src="e commerce.jpg" alt="E-commerce website project" loading="lazy" />
+          <p>A clean, minimalist e‑commerce webpage.</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn">Github</a>
+          </div>
+        </article>
+        <article class="project-card" data-category="web">
+          <h3>Weather App</h3>
+          <img src="weather.jpg" alt="Weather app project" loading="lazy" />
+          <p>A clean, minimalist weather app.</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">API</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn">Github</a>
+          </div>
+        </article>
+        <article class="project-card" data-category="web">
+          <h3>Todo App</h3>
+          <img src="todo.png" alt="Todo app project" loading="lazy" />
+          <p>A clean, minimalist Todo app.</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn">Live Demo</a>
+            <a href="#" class="btn">Github</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="contact" class="contact-section">
+      <h2>Contact Me</h2>
+      <p>Have a project in mind?</p>
+      <p class="contact-details">
+        📞 <a href="tel:+919148704793">9148704793</a>
+        &nbsp; | &nbsp;
+        ✉️ <a href="mailto:angadik363@gmail.com">angadik363@gmail.com</a>
+      </p>
+      <!-- FIX: form was submitting to https://open.spotify.com/ (leftover/incorrect value).
+           JS already intercepts submit with preventDefault(), so action is just a safe no-op fallback now. -->
+      <form action="#" id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select name="subject" id="subject">
+            <option value="">Select a topic</option>
+            <option value="hire">I want to hire you</option>
+            <option value="collab">I want to collaborate</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message:</label>
+          <textarea name="message" id="message" placeholder="Tell me about your project.."></textarea>
+        </div>
+        <button type="submit">Send Message 🚀</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Kirankumar S Angadi. All rights reserved</p>
+    <nav aria-label="Social links">
+      <a href="https://github.com/angadik363" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:angadik363@gmail.com">angadik363@gmail.com</a>
+    </nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
